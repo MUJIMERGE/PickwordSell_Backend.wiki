@@ -1,1 +1,3 @@
-Welcome to the PickwordSell_Backend wiki!
+본 프로젝트는 중고장터 서비스인 픽워드셀의 백엔드 프로젝트입니다.
+
+현재 Proto type 개발 중입니다.
