@@ -1,4 +1,4 @@
-![ic_logo_pws](https://github.com/MUJIMERGE/PickwordSell_Backend/assets/135430764/5ad88e2d-af0a-4cf9-b5f2-95fbcb7e23e6)
+![ic_logo_pws](https://github.com/MUJIMERGE/PickwordSell_Backend/assets/135430764/15a34c5a-d259-4da0-9b02-c27a54bb5ba9)
 
 본 프로젝트는 키워드를 기반으로 하는 채팅을 제공하는 중고장터 서비스인 픽워드셀의 백엔드 프로젝트입니다.
 
