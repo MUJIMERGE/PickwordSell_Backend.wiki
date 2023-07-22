@@ -17,6 +17,8 @@
 
 ### POST
 
+**https://~~~/member**
+
 기능 : 회원 가입
 
 | Data Type | Data Format |
@@ -29,6 +31,8 @@
 
 ### GET
 
+**https://~~~/member/{userId}**
+
 기능 : 회원 조회
 
 | Data Type | Data Format |
@@ -39,6 +43,8 @@
 
 ### DELETE
 
+**https://~~~/member/{userId}**
+
 기능 : 회원 탈퇴
 
 | Data Type | Data Format |
@@ -48,6 +54,8 @@
 | Response(Fail) | { <p> "email":"data", <p> } |
 
 ### UPDATE
+
+**https://~~~/member/{userId}**
 
 기능 : 회원 정보 변경
 
@@ -61,6 +69,8 @@
 
 ### POST
 
+**https://~~~/member/login**
+
 기능 : 회원 로그인
 
 | Data Type | Data Format |
@@ -72,6 +82,8 @@
 ## /password
 
 ### POST
+
+**https://~~~/member/password**
 
 기능 : 회원 비밀번호 초기화
 
@@ -95,6 +107,8 @@
 
 ### POST
 
+**https://~~~/sellpost**
+
 기능 : 거래글 작성
 
 | Data Type | Data Format |
@@ -103,9 +117,11 @@
 | Response(Success) | { <p> "email":"data", <p> } |
 | Response(Fail) | { <p> "email":"data", <p> } |
 
-## /?
+## /?(미정)
 
-### ?
+### ?(미정)
+
+**https://~~~/sellpost/?(미정)**
 
 기능 : 거래글 목록 조회
 
@@ -119,6 +135,8 @@
 
 ### GET
 
+**https://~~~/sellpost/{postId}**
+
 기능 : 거래글 조회
 
 | Data Type | Data Format |
@@ -129,6 +147,8 @@
 
 ### DELETE
 
+**https://~~~/sellpost/{postId}**
+
 기능 : 거래글 삭제
 
 | Data Type | Data Format |
@@ -138,6 +158,8 @@
 | Response(Fail) | { <p> "email":"data", <p> } |
 
 ### UPDATE
+
+**https://~~~/sellpost/{postId}**
 
 기능 : 거래글 수정
 
@@ -150,6 +172,8 @@
 ## /state/{postId}
 
 ### UPDATE
+
+**https://~~~/sellpost/state/{postId}**
 
 기능 : 거래글 상태 변경
 
