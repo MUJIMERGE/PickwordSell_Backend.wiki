@@ -25,7 +25,7 @@
 | --- | --- |
 | Request | { <br> "memberId":0, <br> "memberEmail":"이메일", <br> "password":"비밀번호", <br> "phoneNumber":"010-0000-0000", <br> "regionLarge":"XX시", <br> "regionSmall":"XX동" <br>} |
 | Response(Success) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":201, <br> "memberId":DB 에 저장된 ID <br> } |
-| Response(Fail) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":400, <br> "result":"error" <br> } |
+| Response(Fail) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":400, <br> } |
 
 ## /{userId}
 
@@ -53,7 +53,7 @@
 | Response(Success) | { <p> "email":"data", <p> } |
 | Response(Fail) | { <p> "email":"data", <p> } |
 
-### UPDATE
+### PUT
 
 **https://~~~/member/{userId}**
 
@@ -61,9 +61,9 @@
 
 | Data Type | Data Format |
 | --- | --- |
-| Request |  |
-| Response(Success) | { <p> "email":"data", <p> } |
-| Response(Fail) | { <p> "email":"data", <p> } |
+| Request | { <br> "memberId":0, <br> "memberEmail":"이메일", <br> "password":"비밀번호", <br> "phoneNumber":"010-0000-0000", <br> "regionLarge":"XX시", <br> "regionSmall":"XX동" <br>} |
+| Response(Success) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":201, <br> "memberId":DB 에 저장된 ID <br> } |
+| Response(Fail) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":400, <br> } |
 
 ## /login
 
@@ -157,7 +157,7 @@
 | Response(Success) | { <p> "email":"data", <p> } |
 | Response(Fail) | { <p> "email":"data", <p> } |
 
-### UPDATE
+### PUT
 
 **https://~~~/sellpost/{postId}**
 
@@ -171,7 +171,7 @@
 
 ## /state/{postId}
 
-### UPDATE
+### PATCH
 
 **https://~~~/sellpost/state/{postId}**
 
