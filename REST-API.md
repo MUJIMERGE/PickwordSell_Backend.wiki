@@ -1,5 +1,5 @@
 문서 Version : PROTO1
-수정일자 : 2023. 07. 22
+수정일자 : 2023. 07. 27
 
 현재 문서 작성 중입니다.
 
@@ -23,47 +23,47 @@
 
 | Data Type | Data Format |
 | --- | --- |
-| Request | { <br> "memberId":0, <br> "memberEmail":"이메일", <br> "password":"비밀번호", <br> "phoneNumber":"010-0000-0000", <br> "regionLarge":"XX시", <br> "regionSmall":"XX동" <br>} |
-| Response(Success) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":201, <br> "memberId":DB 에 저장된 ID <br> } |
-| Response(Fail) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":400, <br> } |
+| Request | { <br> 　"memberId":0, <br> 　"memberEmail":"이메일", <br> 　"password":"비밀번호", <br> 　"phoneNumber":"010-0000-0000", <br> 　"regionLarge":"XX시", <br> 　"regionSmall":"XX동" <br>} |
+| Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"memberId":DB 에 저장된 ID <br> } |
+| Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
 ## /{userId}
 
 ### GET
 
-**https://~~~/member/{userId}**
+**https://~~~/member/{memberId}**
 
 기능 : 회원 조회
 
 | Data Type | Data Format |
 | --- | --- |
-| Request |  |
-| Response(Success) | { <p> "email":"data", <p> } |
-| Response(Fail) | { <p> "email":"data", <p> } |
+| Request | 현재 사양에 보내야 할 데이터 없음 |
+| Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"member" : { <br> 　　"memberId":사용자id, <br> 　　"memberEmail":"이메일", <br> 　　"password":"비밀번호", <br> 　　"phoneNumber":"010-0000-0000", <br> 　　"regionLarge":"XX시", <br> 　　"regionSmall":"XX동" <br>　 } <br> }|
+| Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
 ### DELETE
 
-**https://~~~/member/{userId}**
+**https://~~~/member/{memberId}**
 
 기능 : 회원 탈퇴
 
 | Data Type | Data Format |
 | --- | --- |
-| Request | { <p> "email":"data", <p> } |
-| Response(Success) | { <p> "email":"data", <p> } |
-| Response(Fail) | { <p> "email":"data", <p> } |
+| Request | 현재 사양에 보내야 할 데이터 없음 |
+| Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"memberId":DB 에 저장된 ID <br> } |
+| Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
 ### PUT
 
-**https://~~~/member/{userId}**
+**https://~~~/member/{memberId}**
 
 기능 : 회원 정보 변경
 
 | Data Type | Data Format |
 | --- | --- |
-| Request | { <br> "memberId":0, <br> "memberEmail":"이메일", <br> "password":"비밀번호", <br> "phoneNumber":"010-0000-0000", <br> "regionLarge":"XX시", <br> "regionSmall":"XX동" <br>} |
-| Response(Success) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":201, <br> "memberId":DB 에 저장된 ID <br> } |
-| Response(Fail) | { <br> "timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> "status":400, <br> } |
+| Request | { <br> 　"memberId":0, <br> 　"memberEmail":"이메일", <br> 　"password":"비밀번호", <br> 　"phoneNumber":"010-0000-0000", <br> 　"regionLarge":"XX시", <br> 　"regionSmall":"XX동" <br>} |
+| Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"memberId":DB 에 저장된 ID <br> } |
+| Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
 ## /login
 
@@ -75,23 +75,23 @@
 
 | Data Type | Data Format |
 | --- | --- |
-| Request | { <p> "password":"data", <p> } |
-| Response(Success) | { <p> "email":"data", <p> } |
-| Response(Fail) | { <p> "email":"data", <p> } |
+| Request | { <p> 　"memberEmail":"이메일", <br> 　"password":"data" <br> } |
+| Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"member" : { <br> 　　"memberId":사용자id, <br> 　　"memberEmail":"이메일", <br> 　　"password":"비밀번호", <br> 　　"phoneNumber":"010-0000-0000", <br> 　　"regionLarge":"XX시", <br> 　　"regionSmall":"XX동" <br>　 } <br> }|
+| Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
 ## /password
 
-### POST
+### PATCH
 
-**https://~~~/member/password**
+**https://~~~/member/password/{memberId}**
 
 기능 : 회원 비밀번호 초기화
 
 | Data Type | Data Format |
 | --- | --- |
-| Request | { <p> "email":"data", <p> } |
-| Response(Success) | { <p> "email":"data", <p> } |
-| Response(Fail) | { <p> "email":"data", <p> } |
+| Request | 현재 사양에 보내야 할 데이터 없음 |
+| Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"password":"초기화 된 비밀번호" <br> } |
+| Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
 # /sellpost
 
