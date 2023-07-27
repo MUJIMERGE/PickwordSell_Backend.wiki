@@ -27,7 +27,7 @@
 | Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"memberId":DB 에 저장된 ID <br> } |
 | Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
-## /{userId}
+## /{memberId}
 
 ### GET
 
