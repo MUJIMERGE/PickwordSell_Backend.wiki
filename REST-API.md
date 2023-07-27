@@ -89,7 +89,7 @@
 
 | Data Type | Data Format |
 | --- | --- |
-| Request | 현재 사양에 보내야 할 데이터 없음 |
+| Request | { <p> 　"memberEmail":"이메일", <br> 　"password":"data" <br> } |
 | Response(Success) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":201, <br> 　"password":"초기화 된 비밀번호" <br> } |
 | Response(Fail) | { <br> 　"timestamp":"yyyy-MM-ddTHH:mm:ss.SSSXXX", <br> 　"status":400 <br> } |
 
